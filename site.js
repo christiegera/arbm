@@ -81,6 +81,52 @@
       box.appendChild(card);
     });
   }
+  /* Closure dates are "YYYY-MM-DD" strings, so they compare correctly as text.
+     Past closures drop off on their own; nobody has to remember to delete them. */
+  function dateKey(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(clean(v));
+    return m ? m[1] + '-' + m[2] + '-' + m[3] : '';
+  }
+
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
+  function formatDay(key) {
+    var p = key.split('-');
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  }
+
+  function renderClosures(cfg) {
+    var box = document.querySelector('[data-cms-closures]');
+    if (!box || !Array.isArray(cfg.closures)) return;
+    var today = todayKey();
+    var items = cfg.closures.map(function (c) {
+      var start = dateKey(c && c.start);
+      var end = dateKey(c && c.end) || start;
+      if (end < start) end = start;
+      return { start: start, end: end, reason: clean(c && c.reason) };
+    }).filter(function (c) { return c.start && c.end >= today; })
+      .sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+    if (!items.length) return;
+
+    var closedNow = items[0].start <= today;
+    var title = box.querySelector('[data-closures-title]');
+    var list = box.querySelector('[data-closures-list]');
+    title.textContent = closedNow ? "We're closed today" : 'Upcoming shop closures';
+    list.textContent = '';
+    items.forEach(function (c) {
+      var li = document.createElement('li');
+      var when = document.createElement('strong');
+      when.textContent = c.start === c.end ? formatDay(c.start) : formatDay(c.start) + ' – ' + formatDay(c.end);
+      li.appendChild(when);
+      if (c.reason) li.appendChild(document.createTextNode(' · ' + c.reason));
+      list.appendChild(li);
+    });
+    box.hidden = false;
+  }
 
   function applyConfig(cfg) {
     var vars = {};
@@ -120,6 +166,8 @@
     });
 
     renderReviews(cfg);
+    renderClosures(cfg);
+    showBanner(cfg);
     showBanner(cfg);
   }
 
