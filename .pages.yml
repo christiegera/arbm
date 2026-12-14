@@ -31,6 +31,9 @@ content:
           - name: reason
             label: Reason (e.g. Christmas)
             type: string
+          - name: closes_at
+            label: Closing early at (e.g. 12:00 PM). Leave blank if closed all day
+            type: string
 
   - name: shop-info
     label: Hours, Address & Phone
