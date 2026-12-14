@@ -17,6 +17,20 @@ content:
       - name: dropoff_body
         label: Booking page - drop-off notice text
         type: text
+      - name: closures
+        label: Shop closures (listed above the booking calendar until they pass)
+        type: object
+        list: true
+        fields:
+          - name: start
+            label: First day closed
+            type: date
+          - name: end
+            label: Last day closed (leave blank if it's one day)
+            type: date
+          - name: reason
+            label: Reason (e.g. Christmas)
+            type: string
 
   - name: shop-info
     label: Hours, Address & Phone
