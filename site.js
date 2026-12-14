@@ -107,20 +107,22 @@
       var start = dateKey(c && c.start);
       var end = dateKey(c && c.end) || start;
       if (end < start) end = start;
-      return { start: start, end: end, reason: clean(c && c.reason) };
+      return { start: start, end: end, reason: clean(c && c.reason), closesAt: clean(c && c.closes_at) };
     }).filter(function (c) { return c.start && c.end >= today; })
       .sort(function (a, b) { return a.start < b.start ? -1 : 1; });
     if (!items.length) return;
 
-    var closedNow = items[0].start <= today;
+    var current = items[0].start <= today ? items[0] : null;
     var title = box.querySelector('[data-closures-title]');
     var list = box.querySelector('[data-closures-list]');
-    title.textContent = closedNow ? "We're closed today" : 'Upcoming shop closures';
+    title.textContent = !current ? 'Upcoming shop closures' :
+      current.closesAt && current.start === today ? 'Closing early today' : "We're closed today";
     list.textContent = '';
     items.forEach(function (c) {
       var li = document.createElement('li');
       var when = document.createElement('strong');
       when.textContent = c.start === c.end ? formatDay(c.start) : formatDay(c.start) + ' – ' + formatDay(c.end);
+      if (c.closesAt) when.textContent += ', closing at ' + c.closesAt;
       li.appendChild(when);
       if (c.reason) li.appendChild(document.createTextNode(' · ' + c.reason));
       list.appendChild(li);
