@@ -122,6 +122,18 @@
     .inspection-alert strong em { color: var(--red); font-style: normal; }
     .inspection-alert p.dropoff-wait { margin-top: 10px; }
 
+        /* =====================
+       CLOSURE NOTICE (filled in by site.js from site-config.json)
+    ===================== */
+    .closure-notice { display: flex; gap: 14px; align-items: flex-start; background: #FFF4ED; border: 1px solid #FFD6B8; border-left: 5px solid var(--red); border-radius: var(--radius); padding: 18px 22px; max-width: 480px; margin: 0 auto 16px; }
+    .closure-notice[hidden] { display: none; }
+    .closure-notice .icon { font-size: 22px; line-height: 1.2; flex-shrink: 0; }
+    .closure-notice .closure-title { display: block; font-size: 17px; font-weight: 700; color: var(--black); margin-bottom: 6px; }
+    .closure-notice ul { list-style: none; margin-bottom: 8px; }
+    .closure-notice li { font-size: 14px; color: var(--charcoal); line-height: 1.7; }
+    .closure-notice li strong { color: var(--red-dark); }
+    .closure-notice p { font-size: 14px; color: var(--steel); line-height: 1.6; }
+
     /* =====================
        REMINDER BANNER
     ===================== */
@@ -265,6 +277,15 @@
         <strong data-cms="dropoff_title">Drop-off appointments only</strong>
         <p data-cms="dropoff_body">Your appointment time is when you drop your car off. It is not a waiting appointment, and work doesn't start the moment you arrive. Leave it with us and we'll get to it during the day.</p>
         <p class="dropoff-wait">Need to wait while we work? Don't book it here. Text us at <a data-cms-phone data-cms-tpl="{phone_display}" href="sms:+12678481464">(267) 848-1464</a> and we'll set it up.</p>
+      </div>
+    </div>
+    
+    <div class="closure-notice" data-cms-closures role="status" hidden>
+      <div class="icon">📅</div>
+      <div>
+        <strong class="closure-title" data-closures-title>Upcoming shop closures</strong>
+        <ul data-closures-list></ul>
+        <p>The calendar below may still show these days as open. Please pick a different day for your drop-off.</p>
       </div>
     </div>
 
