@@ -1,17 +1,19 @@
 {
   "banner_enabled": true,
+  "banner_text": "🎄 Holiday Closure notice! To give ourselves and our employees time with family at the holidays, we will be closing at 12:00PM on December 24 and will reopen at 8:00AM on January 4. ",
   "dropoff_title": "Drop-off appointments only",
   "dropoff_body": "Your appointment time is when you drop your car off. It is not a waiting appointment, and work doesn't start the moment you arrive. Leave it with us and we'll get to it during the day.",
   "closures": [
     {
+      "start": "2026-12-24",
+      "end": "2026-12-14",
+      "reason": "Holiday Closure 🎄",
+      "closes_at": "Closing early at 12:00PM"
+    },
+    {
       "start": "2026-12-25",
       "end": "2027-01-03",
       "reason": "Holiday Closure 🎄"
-    },
-    {
-      "start": "2026-12-24",
-      "reason": "Holiday Closure 🎄",
-      "closes_at": "Closing early at 12:00PM"
     }
   ]
 }
