@@ -2,5 +2,11 @@
   "banner_enabled": true,
   "dropoff_title": "Drop-off appointments only",
   "dropoff_body": "Your appointment time is when you drop your car off. It is not a waiting appointment, and work doesn't start the moment you arrive. Leave it with us and we'll get to it during the day.",
-  "closures": []
+  "closures": [
+    {
+      "start": "2026-12-25",
+      "end": "2027-01-03",
+      "reason": "Holiday Closure 🎄"
+    }
+  ]
 }
