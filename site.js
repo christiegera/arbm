@@ -168,7 +168,6 @@
     renderReviews(cfg);
     renderClosures(cfg);
     showBanner(cfg);
-    showBanner(cfg);
   }
 
   Promise.all(FILES.map(function (f) {
