@@ -7,6 +7,11 @@
       "start": "2026-12-25",
       "end": "2027-01-03",
       "reason": "Holiday Closure 🎄"
+    },
+    {
+      "start": "2026-12-24",
+      "reason": "Holiday Closure 🎄",
+      "closes_at": "Closing early at 12:00PM"
     }
   ]
 }
